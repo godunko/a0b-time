@@ -8,10 +8,10 @@
 --  resolution.
 --
 --  This package defines monotonic time instants, signed time spans, and a
---  fixed-point duration type. It provides arithmetic and comparison operations,
---  conversions between time spans and durations, and conversions to and from
---  integer nanosecond counts. Time spans can also be constructed from integer
---  counts of units ranging from nanoseconds to hours.
+--  fixed-point duration type. It provides arithmetic and comparison
+--  operations, conversions between time spans and durations, and conversions
+--  to and from integer nanosecond counts. Time spans can also be constructed
+--  from integer counts of units ranging from nanoseconds to hours.
 
 pragma Restrictions (No_Elaboration_Code);
 
@@ -102,8 +102,8 @@ private
 
    type Time_Span is new A0B.Types.Integer_64;
 
-   --  `Duration` and `Time_Span` use the same signed count of `Time_Unit` ticks.
-   --  Keep these assumptions checked for the unchecked conversions.
+   --  `Duration` and `Time_Span` use the same signed count of `Time_Unit`
+   --  ticks. Keep these assumptions checked for the unchecked conversions.
 
    pragma Compile_Time_Error
      (Duration'Size /= 64
@@ -116,7 +116,8 @@ private
 
    pragma Compile_Time_Error
      (Duration'First /= Time_Span'Pos (Time_Span'First) * Duration'Small
-        or else Duration'Last /= Time_Span'Pos (Time_Span'Last) * Duration'Small,
+        or else Duration'Last
+                  /= Time_Span'Pos (Time_Span'Last) * Duration'Small,
       "Duration and Time_Span must have matching tick ranges");
 
    function Unchecked_To_Duration is
