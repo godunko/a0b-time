@@ -103,7 +103,8 @@ private
    --  `Monotonic_Time` and `Time_Span` store counts of `Time_Unit` ticks.
 
    type Monotonic_Time is
-     new A0B.Types.Integer_64 range 0 .. A0B.Types.Integer_64'Last;
+     new A0B.Types.Integer_64 range 0 .. A0B.Types.Integer_64'Last
+   with Default_Value => 0;
 
    type Time_Span is new A0B.Types.Integer_64;
 
