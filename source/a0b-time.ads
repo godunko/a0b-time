@@ -64,6 +64,11 @@ is
    function ">" (Left, Right : Time_Span) return Boolean;
    function ">=" (Left, Right : Time_Span) return Boolean;
 
+   function "<" (Left : Time_Span; Right : Duration) return Boolean;
+   function "<=" (Left : Time_Span; Right : Duration) return Boolean;
+   function ">" (Left : Time_Span; Right : Duration) return Boolean;
+   function ">=" (Left : Time_Span; Right : Duration) return Boolean;
+
    function To_Duration (TS : Time_Span) return Duration;
    function To_Time_Span (D : Duration) return Time_Span;
 
@@ -162,11 +167,17 @@ private
    overriding function "<" (Left, Right : Time_Span) return Boolean
    is (Integer_64 (Left) < Integer_64 (Right));
 
+   function "<" (Left : Time_Span; Right : Duration) return Boolean
+   is (Left < To_Time_Span (Right));
+
    overriding function "<=" (Left, Right : Monotonic_Time) return Boolean
    is (Integer_64 (Left) <= Integer_64 (Right));
 
    overriding function "<=" (Left, Right : Time_Span) return Boolean
    is (Integer_64 (Left) <= Integer_64 (Right));
+
+   function "<=" (Left : Time_Span; Right : Duration) return Boolean
+   is (Left <= To_Time_Span (Right));
 
    overriding function ">" (Left, Right : Monotonic_Time) return Boolean
    is (Integer_64 (Left) > Integer_64 (Right));
@@ -174,11 +185,17 @@ private
    overriding function ">" (Left, Right : Time_Span) return Boolean
    is (Integer_64 (Left) > Integer_64 (Right));
 
+   function ">" (Left : Time_Span; Right : Duration) return Boolean
+   is (Left > To_Time_Span (Right));
+
    overriding function ">=" (Left, Right : Monotonic_Time) return Boolean
    is (Integer_64 (Left) >= Integer_64 (Right));
 
    overriding function ">=" (Left, Right : Time_Span) return Boolean
    is (Integer_64 (Left) >= Integer_64 (Right));
+
+   function ">=" (Left : Time_Span; Right : Duration) return Boolean
+   is (Left >= To_Time_Span (Right));
 
    function Microseconds (US : Integer) return Time_Span
    is (Time_Span (Integer_64 (US) * Microsecond_Ticks));
