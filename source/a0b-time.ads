@@ -64,6 +64,7 @@ is
    function ">" (Left, Right : Time_Span) return Boolean;
    function ">=" (Left, Right : Time_Span) return Boolean;
 
+   function "=" (Left : Time_Span; Right : Duration) return Boolean;
    function "<" (Left : Time_Span; Right : Duration) return Boolean;
    function "<=" (Left : Time_Span; Right : Duration) return Boolean;
    function ">" (Left : Time_Span; Right : Duration) return Boolean;
@@ -179,6 +180,9 @@ private
 
    function "<=" (Left : Time_Span; Right : Duration) return Boolean
    is (Left <= To_Time_Span (Right));
+
+   function "=" (Left : Time_Span; Right : Duration) return Boolean
+   is (Left = To_Time_Span (Right));
 
    overriding function ">" (Left, Right : Monotonic_Time) return Boolean
    is (Integer_64 (Left) > Integer_64 (Right));
